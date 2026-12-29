@@ -42,7 +42,7 @@ Inspiré par la stratégie Apple Silicon (verticalisation du stack), AstraOS pos
 | Base Debian + Compositor | C/C++ (existant) | ✅ OK | ISO 1 |
 | Boot loaders + branding | Bash + configs | **🔜 En Cours** | ISO 1 |
 | Astra Shell | C + C++ | **🔜 En Cours** | ISO 2 |
-| Welcome screen (typing animation) | C | ✅ OK | ISO 2 |
+| Welcome screen (typing animation) | C | 🔜 | ISO 2 |
 | Apps système | C++ | 🔜 | ISO 3 |
 | Astra Apps | C | 🔜 | ISO 4 |
 | Widgets desktop | C | 🔜 | ISO 4 |
@@ -102,7 +102,7 @@ Inspiré par la stratégie Apple Silicon (verticalisation du stack), AstraOS pos
 └──────────────────────────────────────────────────────┘
 ```
 
-### Pourquoi Rust ?
+### Pourquoi C (own shell) ?
 
 | Critère | Rust | C pur | TypeScript |
 |---|---|---|---|
@@ -110,9 +110,9 @@ Inspiré par la stratégie Apple Silicon (verticalisation du stack), AstraOS pos
 | Safety mémoire | ✅ Borrow checker | ❌ Segfaults | ✅ GC |
 | Pas de runtime | ✅ Binaire natif | ✅ Binaire natif | ❌ V8 ~80 Mo |
 | Pas de GC | ✅ Ownership | ✅ Manuel | ❌ GC pauses |
-| Glassmorphism | ✅ GTK4-rs | ⚠️ GTK4 C bindings | ✅ AGS v2 |
+| Glassmorphism | ✅ GTK4-rs | ✅ | ✅ AGS v2 |
 | Écosystème Linux | ✅ Mature | ✅ Mature | ❌ Limité desktop |
-| Comme Windows/macOS | ✅ (Swift/C# equiv) | ❌ | ❌ |
+Rust est mieux mais je code pas Rust
 
 **Comparaison RAM au boot** :
 - Windows 11 : 5 Go
@@ -132,7 +132,7 @@ AstraOS proposera plusieurs ISO packs selon l'usage :
 | **Developer** 🖥️ | Développeurs | Core + VSCodium + Dragon Code + Docker + Git + Rust toolchain |
 | **Bureautique** 🏢 | Grand public pro | Core + LibreOffice (rien d'autre) |
 | **Gaming** 🎮 | Gamers (phase 3+) | Core + Astra Gaming Launcher + WinVmX + Waydroid|
-| **Illustrateur** 🎨 | Créatifs / Design | Core + A définir |
+| **Illustrateur** 🎨 | Créatifs / Design | Core + Art Craft |
 | **Ultra** 🌟 | Ultra | Core + Developer + Bureautique + Gaming|
 
 Si vous êtes presser de tester voici la commande 
@@ -267,10 +267,10 @@ make test-qemu
 
 | ISO | Version | Contenu | Statut |
 |---|---|---|---|
-| **ISO 1** | 0.1 | Base Arch + Hyprland + branding AstraOS | ✅ Finis |
-| ISO 2 | 0.2 | + Astra Shell + welcome typing animation | ✅ Finis |
-| ISO 3 | 0.3 | + Apps système | ✅ Finis |
-| ISO 4 | 0.4 | + AstraPass, Widgets, Sticky Notes | **🔜 En cours** |
+| ISO 1 | 0.1 | Base Debian + Compositeur + branding AstraOS | ✅  |
+| ISO 2 | 0.2 | + Astra Shell + welcome typing animation | **🔜 En cours** |
+| ISO 3 | 0.3 | + Apps système | 🔜 |
+| ISO 4 | 0.4 | + AstraPass, Widgets, Sticky Notes | 🔜|
 | ISO 5 | 0.5 | + Astra Defender, Task Manager, Performance Mode | ⏳ À venir |
 | ISO 6 | 0.6 | + Astra Assistant, Screen recorder, Screenshot | ⏳ À venir |
 | ISO 7 | 1.0 | + Astra Gaming Launcher + Calamares + i18n | ⏳ À venir |
@@ -310,11 +310,11 @@ Voir [`docs/ROADMAP.md`](docs/ROADMAP.md) pour les détails.
 
 ### Assets
 
-- Logo officiel : `assets/logos/logo-astraos.png`
-- Logo boot : `assets/logos/logo-boot.png`
-- Wallpaper violet (défaut) : `assets/wallpapers/default-violet.png`
-- Wallpaper bleu : `assets/wallpapers/default-bleu.png`
-- Wallpaper classique : `assets/wallpapers/classic.png`
+- Logo officiel : 
+- Logo boot : 
+- Wallpaper violet  : 
+- Wallpaper bleu (défaut): 
+- Wallpaper classique : 
 
 ---
 
@@ -334,24 +334,27 @@ Astra WinBox   = UI AstraOS + WinVmX (backends proprietaire)
 
 ### Open source et transparence
 
-- 100% code source ouvert (MIT)
-- Build reproductible via Docker
-- Aucune télémétrie native
+- Code source ouvert (GPLv3)
+- Build reproductible
+- Aucune télémétrie
 - Aucune donnée personnelle collectée
 
 ---
 
 ## 📜 Licence
 
-Ce projet est sous licence **MIT** — voir le fichier [`LICENSE`](LICENSE).
+Ce projet est sous licence **GPLv3** — voir le fichier [`LICENSE`](LICENSE).
 
 ```
-MIT License
+GPLv3 License
 
-Copyright (c) 2026 AstraOS Project (Astra Corporation by mmtstudio)
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files...
+ Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
 ```
 
 ---
@@ -361,8 +364,8 @@ of this software and associated documentation files...
 **AstraOS Project** — *Astra Corporation by (mmtstudio)*
 
 - **Concept & Direction** : Naoum (@naoum40)
-- **Développement & Architecture** : Naoum et GLM 5.2
-- **Base technique** : Arch Linux, Hyprland, GTK4, Rust
+- **Développement & Architecture** : Naoum et GLM 5.2/5.3
+- **Base technique** : Debian
 - **Logo & branding** : MMT Studio
 
 ---
