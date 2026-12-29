@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="logo-astraos-transparent.png" width="180">
+<img src="logo-astraos.png" width="180">
 
 # ✦ AstraOS
 
