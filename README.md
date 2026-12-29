@@ -6,8 +6,8 @@
 
 <br>
 
-![Status](https://img.shields.io/badge/Status-On-Work-818cf8?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-0.1.0-Beta-8b5cf6?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-OnWork-818cf8?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-0.1.0-8b5cf6?style=for-the-badge)
 ![Base](https://img.shields.io/badge/Base-Debian-1793d1?style=for-the-badge)
 ![License](https://img.shields.io/badge/Code-GPLv3-blue?style=for-the-badge)
 
