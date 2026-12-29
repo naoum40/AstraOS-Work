@@ -156,39 +156,21 @@ AstraOS-Work/
 
 ## 🚀 Installation & Build 
 
-❌ **Je ne vous conseille pas car sa marche pas et je travaille dessus pour rendre la v0.4.0 utilisable des maintenant**
+>Pour installer AstraOS recuperer le iso sur le site
 
-### Prérequis
+## 🚀 Build
 
-- [Docker](https://www.docker.com/) installé (sur Windows/Mac/Linux)
-- 5 Go d'espace disque libre
-- Connexion internet
+> 🚧 **Les builds ne sont pas encore publics.** La CI GitHub Actions
+> (compilation automatique de chaque composant) arrive en Phase 2, l'ISO
+> installable en Phase 4.
 
-### Build de l'ISO
-
-```bash
-# 1. Cloner le repo
-git clone https://github.com/naoum40/astraos-iso-test.git
-cd astraos-iso-test
-
-# 2. Build l'ISO Core (par défaut)
-make build-iso
-
-# 3. L'ISO est prête
-ls -lh out/
-# → astraos-0.1.0-x86_64.iso (~1-2 Go)
-```
-
-### Autres commandes Makefile
+Le build local (machine Linux) passe par l'orchestrateur :
 
 ```bash
-make build-iso-dev          # Pack Developer
-make build-iso-bureautique  # Pack Bureautique
-make copy-assets            # Stager les assets (logos + wallpapers)
-make clean                  # Nettoyer work/ et out/
-make dev                    # Ouvrir le dev container (Rust toolchain)
-make test-qemu              # Tester l'ISO dans QEMU
-make help                   # Voir toutes les commandes
+git clone https://github.com/naoum40/AstraOS-Work.git
+cd AstraOS-Work/packaging/debian
+./build.sh --list                # vérifier l'ordre de dépendance
+./build.sh --install             # tout compiler dans le bon ordre
 ```
 
 ### Test de l'ISO
@@ -198,11 +180,6 @@ make help                   # Voir toutes les commandes
 2. Créez une nouvelle VM VirtualBox (Linux 64-bit, 4 Go RAM, 30 Go disque)
 3. Montez l'ISO dans le lecteur CD virtuel
 4. Boot → AstraOS démarre en live
-
-**Avec QEMU** :
-```bash
-make test-qemu
-```
 
 ---
 
