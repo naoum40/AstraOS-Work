@@ -95,8 +95,6 @@ Inspiré par la stratégie Apple Silicon (verticalisation du stack), AstraOS pos
 | Glassmorphism | ✅ GTK4-rs | ✅ | ✅ AGS v2 |
 | Écosystème Linux | ✅ Mature | ✅ Mature | ❌ Limité desktop |
 
->Rust est mieux mais je code pas Rust
-
 **Comparaison RAM au boot** :
 - Windows 11 : 5 Go
 - Ubuntu (GNOME/JS) : 2.5 Go
