@@ -94,7 +94,8 @@ Inspiré par la stratégie Apple Silicon (verticalisation du stack), AstraOS pos
 | Pas de GC | ✅ Ownership | ✅ Manuel | ❌ GC pauses |
 | Glassmorphism | ✅ GTK4-rs | ✅ | ✅ AGS v2 |
 | Écosystème Linux | ✅ Mature | ✅ Mature | ❌ Limité desktop |
-Rust est mieux mais je code pas Rust
+
+>Rust est mieux mais je code pas Rust
 
 **Comparaison RAM au boot** :
 - Windows 11 : 5 Go
@@ -266,28 +267,20 @@ Voir [`docs/ROADMAP.md`](docs/ROADMAP.md) pour les détails.
 
 ### Indépendance (stratégie Apple Silicon)
 
-AstraOS verticalise du stack : UI AstraOS propriétaire + backends agnostiques.
-
-```
-Astra Mail     = UI AstraOS + IMAP/Gmail/Outlook (backends existants)
-Astra Sync     = UI AstraOS + Drive/Dropbox/Nextcloud (backends existants)
-Astra Gaming   = UI AstraOS + Steam/Epic/Ubisoft (backends existants)
-Astra Bridge   = UI AstraOS + WinBridgeX (backends proprietaire)
-Astra WinBox   = UI AstraOS + WinVmX (backends proprietaire)
-```
+AstraOS verticalise son stack : UI AstraOS + composants open source intégrés et maîtrisés de bout en bout.
 
 ### Open source et transparence
 
-- Code source ouvert (GPLv3)
+- Code ouvert : **GPLv3** pour AstraOS ; les composants issus de CutefishOS restent **BSD-3** (voir chaque dossier)
+- Basé sur [CutefishOS](https://github.com/CutefishOS) — versions exactes dans [`docs/upstream-pins.txt`](docs/upstream-pins.txt)
 - Build reproductible
-- Aucune télémétrie
-- Aucune donnée personnelle collectée
-
+- Aucune télémétrie, aucune donnée personnelle collectée
 ---
 
 ## 📜 Licence
 
-Ce projet est sous licence **GPLv3** — voir le fichier [`LICENSE`](LICENSE).
+Ce projet est sous licence **GNU GPL v3** — voir [`LICENSE`](LICENSE).
+Les composants importés de CutefishOS conservent leur licence **BSD-3-Clause** d'origine.
 
 ```
 GPLv3 License
