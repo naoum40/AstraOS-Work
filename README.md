@@ -15,17 +15,17 @@
 
 ## 🌟 À propos d'AstraOS
 
-**AstraOS** est un système d'exploitation Linux basé sur Arch Linux, conçu pour le grand public avec une philosophie claire : **performance, élégance, indépendance**.
+**AstraOS** est un système d'exploitation Linux basé sur Debian, conçu pour le grand public avec une philosophie claire : **performance, élégance, indépendance**.
 
-Inspiré par la stratégie Apple Silicon (verticalisation du stack), AstraOS possède sa propre couche d'interface construite en Rust + GTK4-rs, tout en restant compatible avec l'écosystème Arch Linux.
+Inspiré par la stratégie Apple Silicon (verticalisation du stack), AstraOS possède sa propre couche d'interface construite en C et C++, tout en restant compatible avec l'écosystème Debian.
 
 ### 🎯 Objectifs
 
-- 🚀 **Performance maximale** — ~1.5-2 Go de RAM au boot (vs 5 Go pour Windows 11)
+- 🚀 **Performance maximale** — ~1.5 Go de RAM au boot (vs 5 Go pour Windows 11)
 - 🎨 **Glassmorphism natif** — Transparence, blur, animations fluides
 - 🛡️ **Indépendance totale** — UI AstraOS propriétaire + backends agnostiques
 - 🇫🇷 **Grand public francophone** — Locale FR par défaut, multi-langue à venir
-- 🔓 **100% open source** — Licence MIT, code transparent
+- 🔓 **100% open source** — Licence GPLv3, code transparent
 
 ---
 
@@ -33,7 +33,7 @@ Inspiré par la stratégie Apple Silicon (verticalisation du stack), AstraOS pos
 
 > 🚧 **AstraOS est en cours de développement actif.**
 >
-> La version actuelle est **0.3.0 (ISO 3)**
+> La version actuelle est **0.1.0 (ISO 1)**
 
 ### 📍 Composants actuels et à venir
 
@@ -68,7 +68,7 @@ Inspiré par la stratégie Apple Silicon (verticalisation du stack), AstraOS pos
 │                                                      │
 │  INTERFACE UTILISATEUR (UI)                          │
 │  ┌────────────────────────────────────────────────┐  │
-│  │ 🦀 Rust + GTK4-rs                              |  |
+│  │ C + C++ + Rust                              |  |
 │  │ → Astra Shell (barre, dock, launcher)          │  │
 │  │ → Apps custom (AstraPass, Widgets, etc.)       │  │
 │  │ → Glassmorphism via GTK4 CSS                   │  │
@@ -76,7 +76,7 @@ Inspiré par la stratégie Apple Silicon (verticalisation du stack), AstraOS pos
 │                                                      │
 │  DAEMONS CRITIQUES (performance + safety)            │
 │  ┌────────────────────────────────────────────────┐  │
-│  │ 🦀 Rust pur                                   │  │ 
+│  │ C pur                                      │  │ 
 │  │ → Astra Update (A/B partition + signatures)   │   │
 │  │ → Astra WinBox daemon (gaming VM, phase 4+)   │   │
 │  │ → Astra Defender backend (ClamAV wrapper)     │   │
@@ -84,13 +84,13 @@ Inspiré par la stratégie Apple Silicon (verticalisation du stack), AstraOS pos
 │                                                      │
 │  COMPOSITOR WAYLAND                                  │
 │  ┌────────────────────────────────────────────────┐  │
-│  │ 🔧 Hyprland (C++, existant)                   │  │
+│  │ 🔧 Cutefish-Compositor (C++, existant)        │  │
 │  │ → Blur natif (glassmorphism global)            │  │
 │  │ → Tiling + floating + workspaces              │  │
 │  │ → Multi-monitor                               │  │
 │  └────────────────────────────────────────────────┘  │
 │                                                      │
-│  BASE ARCH LINUX (non modifiée)                      │
+│  BASE DEBIAN (non modifiée)                      │
 │  ┌────────────────────────────────────────────────┐  │
 │  │ 🔧 C/C++                                      │  │
 │  │ → Linux kernel + systemd + pacman             │  │
