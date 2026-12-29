@@ -118,9 +118,6 @@ AstraOS proposera plusieurs ISO packs selon l'usage :
 | **Illustrateur** 🎨 | Créatifs / Design | Core + Art Craft |
 | **Ultra** 🌟 | Ultra | Core + Developer + Bureautique + Gaming|
 
-Si vous êtes presser de tester voici la commande 
-Build command : `make build-iso pack=core` (ou `developer`, `bureautique`, `gaming`)
-
 ## 🏗️ Architecture du repository
 
 ```
@@ -286,9 +283,9 @@ GPLv3 License
 
 ## 🔗 Liens utiles
 
-- 📦 **Repo GitHub** : [https://github.com/naoum40/AstraOS-Beta](https://github.com/naoum40/AstraOS-Beta)
+- 📦 **Repo GitHub** : [https://github.com/naoum40/AstraOS-Work](https://github.com/naoum40/AstraOS-Work)
 - 🐛 **Signaler un bug** : [Issues GitHub](https://github.com/naoum40/astraos-iso-test/issues)
-- 🐦 **Twiter** :
+- 🐦 **X (Twitter)** : 
 - 📖 **Documentation** : [`docs/`](docs/)
 - 🗺️ **Roadmap** : [`docs/ROADMAP.md`](docs/ROADMAP.md)
 - 🏗️ **Architecture** : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
