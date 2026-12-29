@@ -63,42 +63,24 @@ Inspiré par la stratégie Apple Silicon (verticalisation du stack), AstraOS pos
 
 ```
 ┌──────────────────────────────────────────────────────┐
-│                  AstraOS                             │
+│                      AstraOS                         │
 ├──────────────────────────────────────────────────────┤
-│                                                      │
-│  INTERFACE UTILISATEUR (UI)                          │
-│  ┌────────────────────────────────────────────────┐  │
-│  │ C + C++ + Rust                              |  |
-│  │ → Astra Shell (barre, dock, launcher)          │  │
-│  │ → Apps custom (AstraPass, Widgets, etc.)       │  │
-│  │ → Glassmorphism via GTK4 CSS                   │  │
-│  └────────────────────────────────────────────────┘  │
-│                                                      │
-│  DAEMONS CRITIQUES (performance + safety)            │
-│  ┌────────────────────────────────────────────────┐  │
-│  │ C pur                                      │  │ 
-│  │ → Astra Update (A/B partition + signatures)   │   │
-│  │ → Astra WinBox daemon (gaming VM, phase 4+)   │   │
-│  │ → Astra Defender backend (ClamAV wrapper)     │   │
-│  └────────────────────────────────────────────────┘  │
-│                                                      │
-│  COMPOSITOR WAYLAND                                  │
-│  ┌────────────────────────────────────────────────┐  │
-│  │ 🔧 Cutefish-Compositor (C++, existant)        │  │
-│  │ → Blur natif (glassmorphism global)            │  │
-│  │ → Tiling + floating + workspaces              │  │
-│  │ → Multi-monitor                               │  │
-│  └────────────────────────────────────────────────┘  │
-│                                                      │
-│  BASE DEBIAN (non modifiée)                      │
-│  ┌────────────────────────────────────────────────┐  │
-│  │ 🔧 C/C++                                      │  │
-│  │ → Linux kernel + systemd + pacman             │  │
-│  │ → PipeWire (audio) + NetworkManager           │  │
-│  │ → glibc + Bash + Wayland                      │  │
-│  │ → Mesa drivers (AMD/Intel/NVIDIA)             │  │
-│  └────────────────────────────────────────────────┘  │
-│                                                      │
+│  INTERFACE UTILISATEUR                               │
+│  C/C++ + toolkit graphique natif (Skia)              │
+│  → dock, barre, launcher, lock screen                │
+│  → apps natives, glassmorphism au niveau du rendu    │
+├──────────────────────────────────────────────────────┤
+│  COMPOSITEUR WAYLAND                                 │
+│  cutefish-compositor → Astra Compositor (Phase 3)    │
+│  → blur natif, tiling, workspaces, multi-monitor     │
+├──────────────────────────────────────────────────────┤
+│  SERVICES                                            │
+│  session, daemons, D-Bus org.astraos.* (Phase 3)     │
+├──────────────────────────────────────────────────────┤
+│  BASE DEBIAN 13 (non modifiée)                       │
+│  Linux kernel + systemd + apt                        │
+│  PipeWire (audio) + NetworkManager                   │
+│  Mesa drivers (AMD/Intel/NVIDIA)                     │
 └──────────────────────────────────────────────────────┘
 ```
 
@@ -141,72 +123,34 @@ Build command : `make build-iso pack=core` (ou `developer`, `bureautique`, `gami
 ## 🏗️ Architecture du repository
 
 ```
-astraos/
-├── iso/                          # archiso profiles
-│   ├── x86_64/                   # Intel/AMD 64-bit
-│   │   ├── profiledef.sh
-│   │   ├── packages.x86_64
-│   │   ├── pacman.conf
-│   │   ├── customize_airootfs.sh
-│   │   ├── airootfs/             # System files overlay
-│   │   │   ├── etc/              # System configs
-│   │   │   │   ├── skel/         # Dotfiles du user (/home/astra/)
-│   │   │   │   ├── systemd/      # Services
-│   │   │   │   └── greetd/       # Display manager config
-│   │   │   └── root/
-│   │   ├── syslinux/             # BIOS boot
-│   │   ├── boot/                 # UEFI boot
-│   │   └── efiboot/              # EFI System Partition mirror
-│   └── aarch64/                  # ARM profile (phase 6+, future NVIDIA RTX Spark)
+AstraOS-Work/
+├── README.md · LICENSE (GPLv3) · AGENTS.md · CONTRIBUTING.md
+├── docs/                          # architecture, building, design-rules,
+│   │                                translating, upstream-pins.txt
+│   └── images/architecture/       # diagrammes
 │
-├── astra-shell/                  # 🦀 Astra Shell (Rust + GTK4-rs) — ISO 2+
-│   ├── Cargo.toml
-│   └── src/
-│       ├── bar.rs                # Taskbar
-│       ├── dock.rs               # Dock (Mac mode)
-│       ├── launcher.rs           # App launcher
-│       ├── lock_screen.rs        # Lock screen
-│       └── widgets/              # Desktop widgets
+├── cutefish-toolkit/              # toolkit UI natif (Skia) — socle de tout
+├── cutefish-framework/            # bibliothèques clients (fichiers, PDF…)
+├── cutefish-compositor/           # compositeur Wayland + shell
+├── cutefish-core/                 # session, services, screen recorder
+├── cutefish-dm/                   # écran de connexion
+├── xdg-desktop-portal-cutefish/   # portails (capture, file chooser…)
+├── qt-plugins/                    # thème Qt6 pour apps tierces
+├── cutefish-computer-use/         # contrôle desktop par agent (MCP)
 │
-├── astra-apps/                   # 🦀 Custom AstraOS apps
-│   ├── astrapass/                # Password manager (AES-GCM 256)
-│   ├── widgets/                  # Desktop widgets
-│   ├── sticky-notes/             # Notes
-│   ├── minesweeper/              # Game
-│   ├── tictactoe/                # Game
-│   ├── snake/                    # Game
-│   ├── astra-defender/           # Antivirus (ClamAV wrapper)
-│   ├── task-manager/             # Task manager
-│   └── astra-assistant/          # AI chatbot (opt-in, Qwen)
+├── filemanager/                   # fichiers + bureau
+├── settings/                      # paramètres système
+├── terminal/ · text-editor/ · preview/ · video-player/
+├── calculator/ · calendar/ · clock/ · disk-utility/ · system-monitor/
+├── cutefish-installer/            # installateur (ISO Phase 4)
 │
-├── astra-core/                   # System core configs
-│   ├── hyprland.conf             # Hyprland config (glassmorphism)
-│   ├── astra-update/             # 🦀 Update daemon (A/B partition + crypto signatures)
-│   └── astra-winbox/             # 🦀 Gaming VM daemon (phase 4+)
+├── icons/ · wallpapers/ · looks/ · plymouth-theme/   # données visuelles
+├── packaging/                     # debian/ (build.sh) · iso/ (Phase 4)
 │
-├── assets/                       # Logos, wallpapers, fonts, icons
-│   ├── logos/                    # AstraOS official logos
-│   ├── wallpapers/               # Default wallpapers
-│   └── fonts/                    # Outfit, JetBrains Mono
-│
-├── docker/                       # Build pipeline
-│   ├── Dockerfile.build          # ISO builder container
-│   └── Dockerfile.dev            # Dev container (Rust toolchain)
-│
-├── .devcontainer/                # VS Code DevContainer config
-├── scripts/                      # Helper scripts
-│   └── copy-assets.sh            # Stage logos + wallpapers into airootfs
-│
-├── docs/                         # Documentation
-│   ├── ARCHITECTURE.md
-│   ├── BUILD.md
-│   └── ROADMAP.md
-│
-├── Makefile                      # Build orchestration
-├── LICENSE                       # MIT License
-└── README.md                     # This file
+└── logo-astraos.png · logo-astraos-transparent.png
 ```
-
+> ℹ️ Les dossiers portent encore leur nom upstream ; le renommage complet
+> `cutefish-* → astraos-*` (code, binaires, icônes, fastfetch) est la Phase 3.
 ---
 
 ## 🚀 Installation & Build 
