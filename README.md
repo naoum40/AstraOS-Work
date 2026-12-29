@@ -39,19 +39,19 @@ Inspiré par la stratégie Apple Silicon (verticalisation du stack), AstraOS pos
 
 | Composant | Langage | Statut | ISO |
 |---|---|---|---|
-| Base Arch Linux + Hyprland | C/C++ (existant) | ✅ OK | ISO 1 |
-| Boot loaders + branding | Bash + configs | ✅ OK | ISO 1 |
-| Astra Shell (barre, dock, launcher, lock screen) | Rust + GTK4-rs | ✅ OK | ISO 2 |
-| Welcome screen (typing animation) | Rust + GTK4-rs | ✅ OK | ISO 2 |
-| Apps système |Rust| ✅ OK | ISO 3 |
-| **AstraPass** (AES-GCM 256)| Rust + GTK4-rs | **🔜 En Cours** | ISO 4 |
-| Widgets desktop | Rust + GTK4-rs | **🔜 En Cours** | ISO 4 |
-| Sticky Notes | Rust + GTK4-rs | **🔜 En Cours** | ISO 4 |
-| Jeux (Démineur, Morpion, Snake) | Rust + GTK4-rs | **🔜 En Cours** | ISO 4 |
-| Astra Defender (antivirus) | Rust + GTK4-rs | 🔜 | ISO 5 |
-| Task Manager | Rust + GTK4-rs | 🔜 | ISO 5 |
-| Astra Assistant (chatbot IA opt-in) | Rust + GTK4-rs | 🔜 | ISO 6 |
-| Astra Gaming Launcher (unifié) | Rust + GTK4-rs | 🔜 | ISO 7 |
+| Base Debian + Compositor | C/C++ (existant) | ✅ OK | ISO 1 |
+| Boot loaders + branding | Bash + configs | **🔜 En Cours** | ISO 1 |
+| Astra Shell | C + C++ | **🔜 En Cours** | ISO 2 |
+| Welcome screen (typing animation) | C | ✅ OK | ISO 2 |
+| Apps système | C++ | 🔜 | ISO 3 |
+| Astra Apps | C | 🔜 | ISO 4 |
+| Widgets desktop | C | 🔜 | ISO 4 |
+| Sticky Notes | C | 🔜 | ISO 4 |
+| Jeux (Démineur, Morpion, Snake) | C | 🔜 | ISO 4 |
+| Astra Defender (antivirus) | C | 🔜 | ISO 5 |
+| Task Manager | C++ | 🔜 | ISO 5 |
+| Astra Assistant (chatbot IA opt-in) | C + Rust (MCP) | 🔜 | ISO 6 |
+| Astra Gaming Launcher (unifié) | C + Rust | 🔜 | ISO 7 |
 | Calamares installer (branding) | C++ (existant) | 🔜 | ISO 7 |
 | Multi-langue (FR/EN/ES/DE) | i18n | 🔜 | ISO 7 |
 
