@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=AstraOS Boot
+Description=AstraOS boot splash (official boot logo + real boot progress)
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/astraos-logo
+ScriptFile=/usr/share/plymouth/themes/astraos-logo/astraos-logo.script
