@@ -1,0 +1,33 @@
+# Upstream pins - CutefishOS snapshot vendored into AstraOS-Work on 2026-12-28
+#
+# AstraOS is based on CutefishOS (https://github.com/CutefishOS). Each
+# component repository is licensed BSD-3-Clause; see the LICENSE file inside
+# every vendored directory. This file records the exact upstream revision
+# each vendored directory was taken from.
+#
+# repo | upstream commit | last upstream commit date
+calculator | 64108a808b11 | 2026-12-17
+calendar | 8a61133b6701 | 2026-12-22
+clock | 1c19161b0228 | 2026-12-21
+cutefish-compositor | 1140e1204f21 | 2026-12-25
+cutefish-computer-use | 9b3794b4c7d2 | 2026-12-27
+cutefish-core | 5db7496e881c | 2026-12-27
+cutefish-dm | 4e6adca9208b | 2026-12-20
+cutefish-framework | 60d51bc5b8f0 | 2026-12-28
+cutefish-installer | 1d27859ecd87 | 2026-12-24
+cutefish-toolkit | 6c8e76b97a69 | 2026-12-27
+disk-utility | 130a2a8ef0c2 | 2026-12-21
+filemanager | 66cca9387b6f | 2026-12-27
+icons | e8cd78d458b1 | 2026-12-07
+looks | 1cd73e113b23 | 2026-12-25
+packaging | 4cbd29415a72 | 2026-12-28
+plymouth-theme | 3b178f47cc70 | 2026-12-24
+preview | 80fbd6871b88 | 2026-12-21
+qt-plugins | cd204c669145 | 2026-12-10
+settings | af7816e4c4ed | 2026-12-28
+system-monitor | 30991b89ad23 | 2026-12-20
+terminal | 263de86ac4e3 | 2026-12-27
+text-editor | 8761b5b90c41 | 2026-12-21
+video-player | 6d8b46a1bec1 | 2026-12-21
+wallpapers | d0e37fb7e9a6 | 2026-11-13
+xdg-desktop-portal-cutefish | 00b5828a55b5 | 2026-12-20
