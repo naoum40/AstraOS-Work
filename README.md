@@ -206,6 +206,13 @@ cd AstraOS-Work/packaging/debian
 Voir [`docs/ROADMAP.md`](docs/ROADMAP.md) pour les détails.
 
 ---
+## Utilisation de l'ia
+
+Oui l'ia a ete utilisait pour certaines taches
+
+Ce que l'ia a fait le script plymouth, le rebrand
+
+---
 
 ## 🎨 Identité visuelle
 
