@@ -5,6 +5,8 @@
 #
 # v2 : logo officiel "logo-boot.png" (fond #1e1e1e identique), barre de
 #      progression REELLE connectee au demarrage du systeme.
+# v2.1 : images du dialogue mot de passe (entry/bullet) ajoutees, pour que
+#        la demande de mot de passe d'un disque chiffre fonctionne aussi.
 #
 # Le logo est pris, dans l'ordre :
 #   1. du fichier logo-boot.png a la racine du depot (si vous l'avez glisse)
@@ -20,7 +22,13 @@ cd "$(git rev-parse --show-toplevel)"
 echo "== Depot : $(basename "$PWD") =="
 
 # --- Garde-fou 1 : on est bien dans le bon depot ---
-if [ ! -d plymouth-theme ] || [ ! -f logo-astraos.png ]; then
+# Le logo de secours peut etre a la racine (logo-astraos.png) ou dans le
+# dossier logo-astraos/ (emplacement actuel du depot).
+LOGO_FALLBACK="logo-astraos.png"
+if [ ! -f "$LOGO_FALLBACK" ] && [ -f logo-astraos/logo-astraos.png ]; then
+  LOGO_FALLBACK="logo-astraos/logo-astraos.png"
+fi
+if [ ! -d plymouth-theme ] || [ ! -f "$LOGO_FALLBACK" ]; then
   echo "ERREUR : ce dossier ne ressemble pas au depot AstraOS-Work."
   exit 1
 fi
@@ -78,8 +86,8 @@ else
       "https://z-cdn-media.chatglm.cn/files/b599e944-6c47-42ff-897c-45ed08ca8ee1.png?auth_key=1898561126-eed818eeae4c4d49a98259e646ae5d6a-0-c51669783a7bc0cb76404ac8b9744b88"; then
     echo "Logo telecharge."
   else
-    cp logo-astraos.png "$LOGO_OUT"
-    echo "ATTENTION : telechargement impossible, logo de secours logo-astraos.png utilise."
+    cp "$LOGO_FALLBACK" "$LOGO_OUT"
+    echo "ATTENTION : telechargement impossible, logo de secours ($LOGO_FALLBACK) utilise."
     echo "Pour le vrai logo : glissez logo-boot.png a la racine du depot et relancez."
   fi
 fi
@@ -90,6 +98,88 @@ data = open("plymouth-theme/astraos-logo/astraos-boot.png", "rb").read(8)
 assert data == b"\x89PNG\r\n\x1a\n", "ERREUR : le logo n'est pas un PNG valide"
 print("Logo PNG valide.")
 PYEOF
+
+# ============================================================
+# 1 bis) LES IMAGES DU DIALOGUE MOT DE PASSE (disque chiffre)
+#    Le script d'affichage utilise entry.png / bullet.png (et -2x).
+#    On les copie depuis le theme Cutefish d'origine (simple
+#    duplication : aucun fichier Cutefish n'est modifie).
+#    Secours si le theme Cutefish est absent : generation simple.
+# ============================================================
+ASSET_SRC="plymouth-theme/cutefish-logo"
+for name in entry.png entry-2x.png bullet.png bullet-2x.png; do
+  if [ -f "$ASSET_SRC/$name" ]; then
+    cp -f "$ASSET_SRC/$name" "$THEME_DIR/"
+  fi
+done
+
+if [ ! -f "$THEME_DIR/entry.png" ] || [ ! -f "$THEME_DIR/entry-2x.png" ] \
+   || [ ! -f "$THEME_DIR/bullet.png" ] || [ ! -f "$THEME_DIR/bullet-2x.png" ]; then
+  echo "ATTENTION : images du dialogue Cutefish introuvables, generation de secours."
+  python3 - <<'PYEOF'
+import struct, zlib, os
+
+def chunk(tag, data):
+    c = struct.pack(">I", len(data)) + tag + data
+    return c + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+def rgba_png(w, h, pixels):
+    rows = b""
+    for y in range(h):
+        rows += b"\x00"
+        for x in range(w):
+            rows += bytes(pixels[y * w + x])
+    ihdr = struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)  # RGBA
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr)
+            + chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b""))
+
+def inside(x, y, w, h, r, inset):
+    if x < inset or y < inset or x >= w - inset or y >= h - inset:
+        return False
+    ri = r - inset
+    dx = min(x - inset, (w - inset - 1) - x)
+    dy = min(y - inset, (h - inset - 1) - y)
+    if dx >= ri or dy >= ri:
+        return True
+    return (ri - dx) ** 2 + (ri - dy) ** 2 <= ri * ri
+
+def entry_field(w, h, r, t):
+    px = []
+    for y in range(h):
+        for x in range(w):
+            if inside(x, y, w, h, r, 0) and not inside(x, y, w, h, r, t):
+                px.append((255, 255, 255, 110))      # bordure
+            elif inside(x, y, w, h, r, t):
+                px.append((255, 255, 255, 26))       # interieur discret
+            else:
+                px.append((0, 0, 0, 0))
+    return rgba_png(w, h, px)
+
+def dot(size, rad):
+    px = []
+    c = (size - 1) / 2
+    for y in range(size):
+        for x in range(size):
+            d = ((x - c) ** 2 + (y - c) ** 2) ** 0.5
+            if d <= rad - 0.5:
+                a = 255
+            elif d <= rad + 0.5:
+                a = int(255 * (rad + 0.5 - d))
+            else:
+                a = 0
+            px.append((255, 255, 255, a))
+    return rgba_png(size, size, px)
+
+base = "plymouth-theme/astraos-logo/"
+plan = {"entry.png": entry_field(240, 24, 7, 2), "entry-2x.png": entry_field(480, 48, 14, 4),
+        "bullet.png": dot(8, 3), "bullet-2x.png": dot(16, 6)}
+for name, blob in plan.items():
+    if not os.path.exists(base + name) or os.path.getsize(base + name) == 0:
+        open(base + name, "wb").write(blob)
+        print("Secours genere :", name)
+PYEOF
+fi
+echo "== Images du dialogue mot de passe presentes. =="
 
 # ============================================================
 # 2) LES IMAGES DE LA BARRE DE PROGRESSION (generees)
@@ -369,7 +459,9 @@ Plymouth's boot progress. A password dialog is shown for encrypted disks.
 
 Derived from the Cutefish `cutefish-logo` script (GPL-2.0+, original
 script by Charlie Brej). The upstream Cutefish themes in this repository
-are left untouched; this theme is additive.
+are left untouched; this theme is additive. The password-dialog assets
+(`entry*.png`, `bullet*.png`) are duplicated from the upstream Cutefish
+theme so the encrypted-disk prompt works out of the box.
 
 ## Install (on a running AstraOS system)
 
@@ -384,7 +476,7 @@ PLEOF
 # 6) VERIFICATION AVANT COMMIT
 # ============================================================
 echo "== Verification des fichiers =="
-for f in astraos-logo.plymouth astraos-logo.script README.md astraos-boot.png progress-track.png progress-fill.png; do
+for f in astraos-logo.plymouth astraos-logo.script README.md astraos-boot.png progress-track.png progress-fill.png entry.png entry-2x.png bullet.png bullet-2x.png; do
   if [ ! -s "$THEME_DIR/$f" ]; then
     echo "ERREUR : $f est vide ou manquant."; exit 1
   fi
@@ -418,4 +510,5 @@ git log --oneline -1
 echo "Theme de demarrage : plymouth-theme/astraos-logo/"
 echo "  - fond #1e1e1e identique au logo officiel"
 echo "  - barre de progression reelle (connectee au boot)"
+echo "  - dialogue mot de passe (disque chiffre) pret"
 echo "Les fichiers Cutefish n'ont pas ete touches."
