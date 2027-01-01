@@ -208,11 +208,11 @@ Voir [`docs/ROADMAP.md`](docs/ROADMAP.md) pour les détails.
 ---
 ## Utilisation de l'IA
 
-L'intelligence artificielle a été utilisée comme outil d'assistance au cours du développement du projet. Certaines tâches ont été réalisées avec son aide, notamment :
+L'intelligence artificielle a été utilisée comme outil d'assistance au cours du développement du projet. Seulement certaines tâches ont été réalisées par elle, notamment :
 
-- **Script Plymouth :** création et adaptation du script utilisé pour l'animation de démarrage du système.
-- **Rebranding :** assistance dans la modification et l'adaptation de l'identité visuelle du projet.
-- **Logos :** création et exploration de propositions graphiques pour les différents logos.
+- **Script Plymouth :** Elle a créer le script Plymouth
+- **Rebranding :** Elle a rebrand
+- **Logos :** Elle a créer les logos et fond d'écran
 
 L'IA a donc contribué à certaines étapes du développement graphique et technique, mais elle reste un outil d'assistance utilisé dans le cadre du projet.
 
