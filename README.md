@@ -210,7 +210,7 @@ Voir [`docs/ROADMAP.md`](docs/ROADMAP.md) pour les détails.
 
 Oui l'ia a ete utilisait pour certaines taches
 
-Ce que l'ia a fait le script plymouth, le rebrand
+Ce que l'ia a fait le script plymouth, le rebrand et les logos
 
 ---
 
