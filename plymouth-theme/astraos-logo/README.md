@@ -7,7 +7,9 @@ Plymouth's boot progress. A password dialog is shown for encrypted disks.
 
 Derived from the Cutefish `cutefish-logo` script (GPL-2.0+, original
 script by Charlie Brej). The upstream Cutefish themes in this repository
-are left untouched; this theme is additive.
+are left untouched; this theme is additive. The password-dialog assets
+(`entry*.png`, `bullet*.png`) are duplicated from the upstream Cutefish
+theme so the encrypted-disk prompt works out of the box.
 
 ## Install (on a running AstraOS system)
 
